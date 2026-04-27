@@ -33,3 +33,17 @@ def logged_in_context(browser: Browser) -> BrowserContext:
     yield context
     context.close()
 
+@pytest.fixture(scope="function")
+def location_page(browser):
+    context = browser.new_context(
+        permissions=["geolocation"],
+        geolocation={
+            "latitude": 28.6139,
+            "longitude": 77.2090
+        }
+    )
+
+    page = context.new_page()
+    yield page
+    context.close()
+
